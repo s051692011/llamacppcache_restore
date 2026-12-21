@@ -1,4 +1,4 @@
-# llamacpp_cachebackup v0.0.1 — 完整原始碼整合包
+# llamacpp_cache
 
 ## 交付狀態
 本 ZIP 內 `llama.cpp/` 完整保留使用者上傳的 `llama.cpp-master.zip` 工作樹，未修改任何上游檔案；另外包含新增 Python 管理層、測試與 Windows 啟動腳本。原始 ZIP 未含 Git 歷史，不能取得確切 commit SHA；以 ZIP SHA-256 與逐檔比對辨識基線。未內含已編譯執行檔或 GGUF 權重（測試使用上游生成的隨機權重 fixture，可按第 3 節 B1 重建）。見 `SOURCE_REVIEW.md`、`UPSTREAM_INTEGRITY.txt`、`TEST_RESULTS.txt`、`BUILD_STATUS.txt`。
