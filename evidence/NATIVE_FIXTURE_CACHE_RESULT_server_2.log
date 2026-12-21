@@ -1,0 +1,23 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.002.285 I srv  llama_server: initializing ...
+0.00.002.308 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.002.682 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.004.417 I srv    load_model: loading model '/mnt/data/cachebackup_fixture/llama-dense.gguf'
+0.00.009.272 I cmn          init: llama threadpool init, n_threads = 2
+0.00.010.572 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 256, kv_unified = 'false'
+0.00.010.623 W srv          init: --cache-idle-slots requires --cache-ram, disabling
+0.00.012.069 I srv  server_run_i: model loaded
+0.00.012.176 I srv  server_on_li: listening on http://127.0.0.1:53807
+0.00.096.943 I slot       select: id  0 | task -1 | selected slot by id (0)
+0.00.096.981 I slot launch_slot_: id  0 | task 1 | processing task, is_child = 0
+0.00.097.113 W slot   operator(): id  0 | task 1 | need to evaluate at least 1 token for each active slot (n_past = 64, task.n_tokens() = 64)
+0.00.097.123 W slot   operator(): id  0 | task 1 | n_past was set to 63
+0.00.100.024 I slot print_timing: id  0 | task 1 | prompt eval time =       0.60 ms /     1 tokens (    0.60 ms per token,  1658.37 tokens per second)
+0.00.100.035 I slot print_timing: id  0 | task 1 |        eval time =       2.30 ms /     8 tokens (    0.33 ms per token,  3038.19 tokens per second)
+0.00.100.036 I slot print_timing: id  0 | task 1 |       total time =       2.91 ms /     9 tokens
+0.00.100.040 I slot print_timing: id  0 | task 1 |    graphs reused =          7
+0.00.100.041 I slot print_timing: id  0 | task 1 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.00.100.069 I slot      release: id  0 | task 1 | stop processing: n_tokens = 71, truncated = 0
+0.00.101.002 I srv    operator(): operator(): cleaning up before exit...

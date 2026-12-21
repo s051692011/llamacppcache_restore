@@ -1,0 +1,16 @@
+test_binary_crud (test_cachebackup.Tests.test_binary_crud) ... ok
+test_crud_and_backup (test_cachebackup.Tests.test_crud_and_backup) ... ok
+test_escape (test_cachebackup.Tests.test_escape) ... ok
+test_existing_script_loss_and_restore (test_cachebackup.Tests.test_existing_script_loss_and_restore) ... ok
+test_resume (test_cachebackup.Tests.test_resume) ... partial
+finished
+ok
+test_write_failure_intent (test_cachebackup.Tests.test_write_failure_intent) ... ok
+test_disconnect_over_http_and_resume (test_http.HTTPTest.test_disconnect_over_http_and_resume) ... first stage
+continued
+ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.167s
+
+OK

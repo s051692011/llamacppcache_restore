@@ -1,0 +1,7 @@
+Input ZIP SHA256: 9ec92f8fe3f938dd672a2524dca6d610f0b78d7a094eeaa8d3053b5ff28b9fa9
+Archive entries: 5396
+File entries: 4880
+Source files matching bytes: 4880
+Changed or missing: []
+Extra files in extracted source: []
+Input ZIP CRC check: None (None = no bad entry)

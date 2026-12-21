@@ -1,0 +1,11 @@
+[ACTUALLY TESTED]
+Python unit tests: 7 passed (see TEST_RESULTS.txt); actual filesystem and local HTTP disconnect/reconnect with mocked inference replies.
+Linux CMake configure/generate: exit 0 (evidence/linux_configure.log).
+Linux Release CPU llama-server full build: initial attempt stopped at 156/193 by imposed 240-second timeout (exit 124); incremental build completed remaining 37/37 steps, exit 0. Both logs included. Actual --version and --help executed successfully; version 1.1.0-dev, build 0, commit unknown (source ZIP without Git history).
+Upstream test-llama-archs built successfully (exit 0); generated Llama dense random-weight test GGUF, seed 1. Not a trained language model.
+Native cache test (native_fixture_test.py) executed against actual compiled llama-server, not HTTP mock: PASS. Started server, completed inference on 64 input token IDs, saved disk cache, stopped server, confirmed refused connection, started new process and restored file. Saved 71 tokens / 146644 bytes; restored 71 tokens / 146644 bytes. Cold prompt_n=64, cache_n=0; restored prompt_n=1, cache_n=63. Actual JSON, both server logs and test stdout in evidence/.
+Tiny trained upstream test GGUF download attempt: curl exit 6, DNS resolution failure (evidence/model_download.log); container downloader also returned download failed. No trained GGUF weights downloaded.
+[STATICALLY INSPECTED]
+User-uploaded source reviewed for HTTP routes, native slot save/restore, sequence memory serialization, tool calling and RPC configuration. See SOURCE_REVIEW.md.
+[NOT TESTED]
+Windows compilation and running llama-server.exe; trained instruction model invoking tools end-to-end; the live_cache_test.py text-prompt test; true distributed RPC recovery. Live test scripts and procedures are included; no successful result is asserted for these items.
