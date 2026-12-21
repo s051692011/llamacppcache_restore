@@ -1,7 +1,7 @@
 # llamacpp_cache
 
 ## 
-本 ZIP 內 `llama.cpp/` 完整保留使用者上傳的 `llama.cpp-master.zip` 工作樹，未修改任何上游檔案；另外包含新增 Python 管理層、測試與 Windows 啟動腳本。原始 ZIP 未含 Git 歷史，不能取得確切 commit SHA；以 ZIP SHA-256 與逐檔比對辨識基線。未內含已編譯執行檔或 GGUF 權重（測試使用上游生成的隨機權重 fixture，可按第 3 節 B1 重建）。見 `SOURCE_REVIEW.md`、`UPSTREAM_INTEGRITY.txt`、`TEST_RESULTS.txt`、`BUILD_STATUS.txt`。
+本 ZIP 內 `llama.cpp/` 使用修改後 base on `llama.cpp-master` ；另外包含新增 Python 管理層、測試與 Windows 啟動。詳細resource  `SOURCE_REVIEW.md`、`UPSTREAM_INTEGRITY.txt`、`TEST_RESULTS.txt`、`BUILD_STATUS.txt`。
 
 ## 1. 安裝與編譯（Windows x64）
 1. 安裝 Python 3.11 或更新版本、CMake、Visual Studio 2022 Build Tools 的 Desktop development with C++ 及 Windows SDK。Python 新增層僅使用標準函式庫，不需 pip。
@@ -27,7 +27,7 @@ python cachebackup.py --session demo --stage-tokens 512 run "Create demo.py cont
 ## 3. 原始需求測試（本機真實模型）
 ### A. Python 層自動測試（不需模型）
 `python -m unittest discover -s tests -v`。TEST_RESULTS.txt 是交付環境的實際輸出；Fake 及本機 HTTP mock 回覆不是 llama.cpp 推理證據。
-### B. 真實 KV Cache 測試
+### B. 真實 Cache 測試
 在 server 空閒、沒有其他 session 時執行 `python live_cache_test.py`（若自訂備份目錄，加入 `--cache-dir "D:\LLM_Backup\cache"`）。它呼叫 /completion、slot save/erase/restore、再 /completion，將實際回覆寫入 LIVE_CACHE_RESULT.json。測試比較冷啟動與還原後的 prompt_n、cache_n，以及 n_saved/n_restored、磁碟檔案大小與 n_written/n_read，缺少有效證據即失敗。此腳本會清除 slot 0，所以不可與使用中的 session 混用。
 ### B1. 已實測的原生 Cache 重啟實驗（不需下載模型）
 本環境已用上游 `tests/test-llama-archs.cpp` 生成小型隨機權重 GGUF，實際啟動編譯後的 Linux llama-server，保存 Cache、停止程序、確認斷線、重啟、還原並比較 Token 評估量。原始 JSON 和兩次 Server log 位於 `evidence/`。這不是已訓練模型的工具呼叫測試。
